@@ -15,11 +15,11 @@ export const site = {
   membershipNo: "",
 
   /** Shown on the page, e.g. "+91 98765 43210". */
-  phone: "",
+  phone: "+91 94043 72481",
   /** Digits only, with country code, e.g. "919876543210". */
-  whatsapp: "",
+  whatsapp: "919404372481",
   /** The address shown publicly on the page. */
-  email: "",
+  email: "cadhananjaymagar@gmail.com",
 
   /** One entry per line of the address. */
   address: [] as string[],
