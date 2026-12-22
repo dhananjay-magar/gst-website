@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import Pointer from "../components/Pointer.astro";
 import { isReady, site } from "../config/site";
 
 interface Props {
@@ -29,7 +30,7 @@ const structuredData = isReady && {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#c9dfc6" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {canonical && <link rel="canonical" href={canonical} />}
     {canonical && <meta property="og:url" content={canonical} />}
@@ -46,5 +47,6 @@ const structuredData = isReady && {
       Skip to content
     </a>
     <slot />
+    <Pointer />
   </body>
 </html>

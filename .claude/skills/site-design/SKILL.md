@@ -7,14 +7,14 @@ description: Visual style of the CA Dhananjay Magar website. Use before adding o
 
 ## The idea
 
-The page looks like a government file on a desk: green note sheet, white notice, red file tape, blue pen marks. The interactive notice in the hero is the one showpiece. Everything else stays quiet so it stands out.
+The page looks like a government file on a desk: green note sheet, white notice, red file tape, blue pen marks. Around it, soft drifting gradients and a circular mouse pointer make it feel current. The owner asked for this (December 2026): "nice colours" and gradients, but not loud ones. The interactive notice in the hero is still the showpiece.
 
 ## Colours (tokens in `src/styles/global.css`)
 
 | Token | Meaning | Use |
 | --- | --- | --- |
-| `sheet` | Note-sheet green | Hero, header, About, small panels |
-| `sheet-light` | Lighter green | Alternate section background |
+| `sheet` | Note-sheet green | Secondary text on dark backgrounds |
+| `mint`, `sky`, `marigold` | Gradient colours | Backgrounds only, never text; `marigold` is also the pointer on dark areas |
 | `paper` | White | Sheets of paper, plain sections |
 | `ink`, `ink-soft` | Text | Headings and body; `ink` is also the contact background |
 | `rule` | Thin lines | Dividers |
@@ -22,6 +22,13 @@ The page looks like a government file on a desk: green note sheet, white notice,
 | `tape` | Red file tape | Only the tape, time limits and form errors |
 
 Default Tailwind colours are switched off on purpose. Do not add new ones. If red appears somewhere that is not a time limit, an error or the tape, change it.
+
+## Gradients (`src/styles/effects.css`)
+
+- `aurora`: slow drifting colour behind a whole section. Variants `aurora-soft`, `aurora-warm`, `aurora-dark`.
+- `wash-cool`, `wash-warm`, `wash-deep`: still gradients for panels.
+- Put a plain white section between aurora sections so the colour has room.
+- Text is always `ink` on light gradients and white or `sheet` on dark ones. No gradient-filled text.
 
 ## Type
 
@@ -36,7 +43,7 @@ Default Tailwind colours are switched off on purpose. Do not add new ones. If re
 - Sections: `section-y` outside, `wrap` inside. Left aligned, usually two unequal columns.
 - Separate items with `border-rule` lines. No grids of identical icon cards.
 - Corners are `rounded-paper` (3px). `shadow-paper` only on things that are sheets of paper.
-- Backgrounds run: sheet, paper, sheet-light, paper, sheet, paper, ink. Keep neighbours different.
+- Backgrounds run: aurora, white, aurora-soft, white, aurora-warm, white, aurora-dark. Keep neighbours different.
 - No small label above headings. Numbers only for real sequences.
 
 ## Buttons and fields
@@ -45,7 +52,12 @@ Default Tailwind colours are switched off on purpose. Do not add new ones. If re
 
 ## Motion
 
-Only the pen circle and note, when a form number is picked. No scroll effects. Respect `prefers-reduced-motion`.
+- The pen circle and note, when a form number is picked.
+- Drifting `aurora` backgrounds.
+- Mouse effects in `src/components/Pointer.astro`: circular pointer, a light that follows it in `data-glow` sections, and the notice tilting inside `data-tilt`.
+- Mark dark areas `data-dark`, and light panels inside them `data-light`, so the pointer changes colour.
+- Text fields keep the normal typing cursor. Touch screens get no pointer effects.
+- No scroll effects. Respect `prefers-reduced-motion`.
 
 ## Photos
 

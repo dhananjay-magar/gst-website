@@ -1,18 +1,21 @@
 @import "tailwindcss";
 @import "@fontsource-variable/anek-latin/wdth.css";
 @import "@fontsource/kalam/latin-400.css";
+@import "./effects.css";
 
 /* Design tokens. Meaning and usage: .claude/skills/site-design/SKILL.md */
 @theme {
   --color-*: initial;
   --color-sheet: #c9dfc6; /* government note-sheet green */
-  --color-sheet-light: #e9f2e7;
   --color-rule: #94b594;
   --color-paper: #ffffff;
   --color-ink: #12261d;
   --color-ink-soft: #3d5247;
   --color-pen: #1d3fcf; /* blue pen: actions and notes */
   --color-pen-dark: #142d9a;
+  --color-mint: #b4ecca; /* gradient colours: backgrounds only */
+  --color-sky: #b5d3ff;
+  --color-marigold: #ffd483;
   --color-tape: #c8102e; /* red file tape: time limits only */
 
   --font-sans: "Anek Latin Variable", "Segoe UI", system-ui, sans-serif;
@@ -80,10 +83,11 @@
 }
 
 @utility btn-pen {
-  background: var(--color-pen);
+  background: linear-gradient(100deg, var(--color-pen) 35%, #0a6fa8 80%) 0 0 / 180% 100%;
   color: white;
+  transition: background-position 0.35s;
   &:hover {
-    background: var(--color-pen-dark);
+    background-position: 100% 0;
   }
 }
 

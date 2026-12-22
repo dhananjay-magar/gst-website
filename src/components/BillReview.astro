@@ -2,7 +2,7 @@
 import { billParts } from "../content/page";
 ---
 
-<section id="bill" class="section-y bg-sheet-light">
+<section id="bill" class="aurora aurora-soft section-y">
   <div class="wrap">
     <h2 class="display max-w-[17ch] text-[clamp(2.6rem,6vw,4.5rem)]">Where a high GST bill comes from</h2>
     <p class="mt-5 max-w-[58ch] text-xl leading-normal">
@@ -17,8 +17,9 @@ import { billParts } from "../content/page";
             class:list={[
               "relative p-7 sm:p-9",
               i > 0 && "border-t border-rule lg:border-t-0 lg:border-l",
-              i === 2 && "bg-ink text-paper",
+              i === 2 && "wash-deep text-paper",
             ]}
+            data-dark={i === 2 ? "" : undefined}
           >
             {part.sign && (
               <span class="absolute top-0 left-7 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-pen text-3xl leading-none font-semibold text-paper lg:top-14 lg:left-0 lg:-translate-x-1/2">

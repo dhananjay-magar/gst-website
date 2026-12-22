@@ -14,7 +14,7 @@ export default function NoticeReader() {
           {notices.map((x) => (
             <label
               key={x.form}
-              className="cursor-pointer rounded-paper border-[1.5px] border-ink/50 px-3 py-2 leading-tight font-semibold tabular-nums transition-colors hover:border-ink has-checked:border-ink has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-pen"
+              className="cursor-pointer rounded-paper border-[1.5px] border-ink/50 bg-white/45 px-3 py-2 leading-tight font-semibold tabular-nums transition-colors hover:border-ink has-checked:border-ink has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-pen"
             >
               <input
                 type="radio"
@@ -30,7 +30,7 @@ export default function NoticeReader() {
         </div>
       </fieldset>
 
-      <div className="relative mt-6">
+      <div className="notice-tilt relative mt-6">
         {/* Red file tape, tied over the sheet */}
         <div aria-hidden="true" className="absolute -inset-y-3 left-4 z-10 w-2.5 bg-tape sm:left-8 sm:w-3.5" />
 

@@ -1,0 +1,136 @@
+/* Gradients and mouse effects. Imported by global.css. */
+
+/* Slow drifting colour behind a whole section */
+@utility aurora {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--aurora-base, #d8f0dd);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -35%;
+    z-index: -2;
+    background:
+      radial-gradient(38% 42% at 76% 34%, var(--aurora-a, var(--color-sky)), transparent),
+      radial-gradient(34% 36% at 60% 76%, var(--aurora-b, var(--color-marigold)), transparent),
+      radial-gradient(42% 46% at 26% 32%, var(--aurora-c, var(--color-mint)), transparent);
+  }
+}
+@utility aurora-soft {
+  --aurora-base: #f1f8f2;
+  --aurora-a: #dbe8ff;
+  --aurora-b: #fff0cc;
+  --aurora-c: #d9f5e3;
+}
+@utility aurora-warm {
+  --aurora-base: #e4f3e2;
+  --aurora-a: #ffe0a3;
+  --aurora-b: var(--color-sky);
+}
+@utility aurora-dark {
+  --aurora-base: var(--color-ink);
+  --aurora-a: #16357f;
+  --aurora-b: #0c4f4c;
+  --aurora-c: #12382a;
+}
+
+/* Still gradients for panels */
+@utility wash-cool {
+  background: linear-gradient(120deg, var(--color-mint), #cfe6f3 55%, var(--color-sky));
+}
+@utility wash-warm {
+  background: linear-gradient(120deg, var(--color-marigold), #f3eab9 45%, var(--color-mint));
+}
+@utility wash-deep {
+  background: linear-gradient(140deg, var(--color-ink) 20%, #12305c 75%, var(--color-pen-dark));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aurora::before {
+    animation: drift 26s ease-in-out infinite alternate;
+  }
+}
+@keyframes drift {
+  from {
+    transform: translate3d(-6%, -4%, 0) rotate(-6deg);
+  }
+  to {
+    transform: translate3d(7%, 6%, 0) rotate(8deg);
+  }
+}
+
+/* ---- Mouse effects, driven by src/components/Pointer.astro ---- */
+
+.pointer-glow {
+  position: absolute;
+  top: -17rem;
+  left: -17rem;
+  z-index: -1;
+  width: 34rem;
+  height: 34rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.75), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+[data-dark] > .pointer-glow {
+  background: radial-gradient(closest-side, rgb(86 140 255 / 0.4), transparent);
+}
+[data-glow]:hover > .pointer-glow {
+  opacity: 1;
+}
+
+.notice-tilt {
+  transform: perspective(1400px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.25s ease-out;
+}
+
+.pointer-dot,
+.pointer-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  color: var(--color-pen);
+}
+.pointer-dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px;
+  background: currentColor;
+}
+.pointer-ring {
+  width: 38px;
+  height: 38px;
+  margin: -19px;
+}
+.pointer-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  transition: transform 0.2s ease-out, background-color 0.2s;
+}
+.pointer-on :is(.pointer-dot, .pointer-ring) {
+  opacity: 1;
+}
+.pointer-light :is(.pointer-dot, .pointer-ring) {
+  color: var(--color-marigold);
+}
+.pointer-link .pointer-ring::after {
+  transform: scale(1.5);
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}
+.pointer-down .pointer-ring::after {
+  transform: scale(0.8);
+}
+.pointer-on,
+.pointer-on * {
+  cursor: none !important;
+}

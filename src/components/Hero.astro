@@ -2,7 +2,7 @@
 import NoticeReader from "./NoticeReader";
 ---
 
-<section class="bg-sheet">
+<section class="aurora" data-glow>
   <div class="wrap grid gap-12 pt-12 pb-20 lg:grid-cols-[1fr_1.15fr] lg:gap-16 lg:pt-20 lg:pb-28">
     <div class="lg:sticky lg:top-28 lg:self-start">
       <h1 class="display text-[clamp(3.1rem,7.2vw,5.6rem)] leading-[0.94]!">
@@ -17,6 +17,6 @@ import NoticeReader from "./NoticeReader";
         <a href="#bill" class="btn btn-line">Review a high GST bill</a>
       </div>
     </div>
-    <NoticeReader client:load />
+    <div data-tilt><NoticeReader client:load /></div>
   </div>
 </section>

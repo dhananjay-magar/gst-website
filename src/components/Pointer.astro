@@ -1,0 +1,93 @@
+---
+// Circular mouse pointer, the light that follows it, and the tilting notice.
+// Only for a real mouse. Touch screens and keyboards never see it, and text
+// fields keep the normal typing cursor.
+---
+
+<div class="pointer-ring" aria-hidden="true"></div>
+<div class="pointer-dot" aria-hidden="true"></div>
+
+<script>
+  const root = document.documentElement;
+  const ring = document.querySelector<HTMLElement>(".pointer-ring")!;
+  const dot = document.querySelector<HTMLElement>(".pointer-dot")!;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const highContrast = matchMedia("(forced-colors: active)");
+
+  const typing = "textarea, select, input:not([type=radio]):not([type=checkbox])";
+  const clickable = "a, button, label, summary";
+
+  const mouse = { x: 0, y: 0 };
+  const trail = { x: 0, y: 0 };
+  let frame = 0;
+
+  const move = (el: HTMLElement, x: number, y: number) => {
+    el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+  };
+
+  // The ring eases towards the dot, then the loop stops until the mouse moves again.
+  function follow() {
+    const ease = calm.matches ? 1 : 0.22;
+    trail.x += (mouse.x - trail.x) * ease;
+    trail.y += (mouse.y - trail.y) * ease;
+    move(ring, trail.x, trail.y);
+    const settled = Math.abs(mouse.x - trail.x) + Math.abs(mouse.y - trail.y) < 0.2;
+    frame = settled ? 0 : requestAnimationFrame(follow);
+  }
+
+  const glows = new Map<Element, HTMLElement>();
+  for (const area of document.querySelectorAll("[data-glow]")) {
+    const glow = document.createElement("div");
+    glow.className = "pointer-glow";
+    area.append(glow);
+    glows.set(area, glow);
+  }
+
+  const tilt = document.querySelector<HTMLElement>("[data-tilt]");
+
+  addEventListener(
+    "pointermove",
+    (event) => {
+      if (event.pointerType !== "mouse" || highContrast.matches) {
+        root.classList.remove("pointer-on");
+        return;
+      }
+      const target = event.target instanceof Element ? event.target : null;
+      const isTyping = !!target?.closest(typing);
+
+      mouse.x = event.clientX;
+      mouse.y = event.clientY;
+      if (!root.classList.contains("pointer-on")) Object.assign(trail, mouse);
+      move(dot, mouse.x, mouse.y);
+      if (!frame) frame = requestAnimationFrame(follow);
+
+      root.classList.toggle("pointer-on", !isTyping);
+      root.classList.toggle("pointer-link", !!target?.closest(clickable));
+      root.classList.toggle(
+        "pointer-light",
+        !!target?.closest(".btn-pen") || !!target?.closest("[data-dark], [data-light]")?.matches("[data-dark]"),
+      );
+
+      const area = target?.closest("[data-glow]");
+      const glow = area && glows.get(area);
+      if (area && glow) {
+        const box = area.getBoundingClientRect();
+        move(glow, mouse.x - box.left, mouse.y - box.top);
+      }
+
+      if (tilt && !calm.matches && area?.contains(tilt)) {
+        const box = tilt.getBoundingClientRect();
+        const x = (mouse.x - box.left - box.width / 2) / innerWidth;
+        const y = (mouse.y - box.top - box.height / 2) / innerHeight;
+        tilt.style.setProperty("--tilt-y", `${(x * 7).toFixed(2)}deg`);
+        tilt.style.setProperty("--tilt-x", `${(y * -5).toFixed(2)}deg`);
+      }
+    },
+    { passive: true },
+  );
+
+  addEventListener("pointerdown", () => root.classList.add("pointer-down"));
+  addEventListener("pointerup", () => root.classList.remove("pointer-down"));
+  addEventListener("pointercancel", () => root.classList.remove("pointer-down"));
+  root.addEventListener("pointerleave", () => root.classList.remove("pointer-on"));
+</script>
