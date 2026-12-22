@@ -1,0 +1,40 @@
+---
+import { billParts } from "../content/page";
+---
+
+<section id="bill" class="section-y bg-sheet-light">
+  <div class="wrap">
+    <h2 class="display max-w-[17ch] text-[clamp(2.6rem,6vw,4.5rem)]">Where a high GST bill comes from</h2>
+    <p class="mt-5 max-w-[58ch] text-xl leading-normal">
+      Every GST payment is one subtraction. A review checks each part of it against your invoices and returns, so you pay
+      what the law requires and claim the credit it allows.
+    </p>
+
+    <div class="mt-12 grid rounded-paper bg-paper shadow-paper lg:grid-cols-3">
+      {
+        billParts.map((part, i) => (
+          <div
+            class:list={[
+              "relative p-7 sm:p-9",
+              i > 0 && "border-t border-rule lg:border-t-0 lg:border-l",
+              i === 2 && "bg-ink text-paper",
+            ]}
+          >
+            {part.sign && (
+              <span class="absolute top-0 left-7 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-pen text-3xl leading-none font-semibold text-paper lg:top-14 lg:left-0 lg:-translate-x-1/2">
+                {part.sign}
+              </span>
+            )}
+            <h3 class="display text-3xl lg:pl-4 lg:text-[1.65rem] xl:text-3xl">{part.title}</h3>
+            <ul class="mt-5 space-y-3 leading-snug lg:pl-4">
+              {part.checks.map((c) => (
+                <li>{c}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+    <a href="#contact" class="btn btn-line mt-10">Ask for a GST bill review</a>
+  </div>
+</section>

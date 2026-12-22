@@ -1,0 +1,25 @@
+---
+import { Image } from "astro:assets";
+import { site } from "../config/site";
+import portrait from "../assets/photos/portrait.svg";
+import office from "../assets/photos/office.svg";
+---
+
+<section id="about" class="section-y bg-sheet">
+  <div class="wrap grid items-end gap-10 md:grid-cols-[1fr_1.6fr] lg:gap-16">
+    <div class="max-w-56 md:max-w-none">
+      <Image src={portrait} alt={`Photograph of ${site.name}`} class="aspect-[4/5] w-full rounded-paper bg-paper object-cover shadow-paper" />
+    </div>
+    <div>
+      <Image src={office} alt="The office" class="mb-10 aspect-[16/8] w-full rounded-paper object-cover" />
+      <h2 class="display text-[clamp(2.4rem,5vw,3.75rem)]">{site.name}</h2>
+      <p class="mt-2 text-xl text-ink-soft">
+        {site.role}, ICAI membership no. {site.membershipNo || "to be added"}
+      </p>
+      <p class="mt-5 max-w-[56ch] text-xl leading-normal">
+        My practice is mainly GST: replying to notices, claiming refunds and checking whether a business is paying the
+        right amount. You deal with me directly, and I explain the matter in plain language before any reply is filed.
+      </p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+---
+import { services } from "../content/page";
+---
+
+<section id="services" class="section-y">
+  <div class="wrap">
+    {
+      services.map((s) => (
+        <div id={s.id} class="grid gap-6 border-t-2 border-ink py-10 md:grid-cols-[1fr_1.15fr] md:gap-16 md:py-14">
+          <div>
+            <h2 class="display text-[clamp(2.6rem,6vw,4.5rem)]">{s.title}</h2>
+            <p class="mt-4 max-w-[36ch] text-xl leading-snug text-ink-soft">{s.summary}</p>
+          </div>
+          <ul class="text-xl leading-snug">
+            {s.points.map((p) => (
+              <li class="border-b border-rule py-3.5 first:pt-1 last:border-0">{p}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>

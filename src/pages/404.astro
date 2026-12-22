@@ -1,0 +1,18 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../config/site";
+---
+
+<Base title={`Page not found | ${site.name}`} description="This page does not exist.">
+  <Header />
+  <main id="main" class="bg-sheet">
+    <div class="wrap grid min-h-[65vh] content-center py-20">
+      <h1 class="display text-[clamp(3rem,8vw,6rem)]">This page does not exist</h1>
+      <p class="mt-5 text-xl">The link may be old, or the address may have a typing mistake.</p>
+      <p class="mt-8"><a href="/" class="btn btn-pen">Go to the home page</a></p>
+    </div>
+  </main>
+  <Footer />
+</Base>

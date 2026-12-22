@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Services from "../components/Services.astro";
+import BillReview from "../components/BillReview.astro";
+import Process from "../components/Process.astro";
+import About from "../components/About.astro";
+import Faq from "../components/Faq.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../config/site";
+---
+
+<Base
+  title={`${site.name} | GST notices, refunds and tax reviews`}
+  description="Chartered accountant for GST notices, GST refunds and GST bill reviews. See what your notice form means, how long you have to reply, and send your details."
+>
+  <Header />
+  <main id="main">
+    <Hero />
+    <Services />
+    <BillReview />
+    <Process />
+    <About />
+    <Faq />
+    <Contact />
+  </main>
+  <Footer />
+</Base>

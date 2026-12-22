@@ -1,0 +1,46 @@
+---
+import { defaultWhatsappMessage, site, whatsappLink } from "../config/site";
+import ContactForm from "./ContactForm";
+
+const chat = whatsappLink(defaultWhatsappMessage);
+const rows = [
+  { label: "Phone", text: site.phone, href: `tel:${site.phone.replace(/[^\d+]/g, "")}` },
+  { label: "WhatsApp", text: chat && "Start a chat", href: chat },
+  { label: "Email", text: site.email, href: `mailto:${site.email}` },
+  { label: "Office", text: site.address.join("\n"), href: site.mapUrl },
+  { label: "Hours", text: site.hours, href: "" },
+];
+---
+
+<section id="contact" class="section-y bg-ink text-paper">
+  <div class="wrap grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+    <div class="on-ink">
+      <h2 class="display text-[clamp(2.8rem,6.5vw,5rem)]">Send your notice details</h2>
+      <p class="mt-5 max-w-[42ch] text-xl leading-normal text-sheet">
+        Your name and number are enough. If there is a reply date, please add it so I can see what is urgent.
+      </p>
+      <dl class="mt-10 border-b border-paper/25">
+        {
+          rows.map((r) => (
+            <div class="grid grid-cols-[6.5rem_1fr] border-t border-paper/25 py-3.5">
+              <dt class="text-sheet">{r.label}</dt>
+              <dd class="font-medium break-words whitespace-pre-line">
+                {!r.text ? (
+                  <span class="font-normal text-sheet">To be added</span>
+                ) : r.href ? (
+                  <a href={r.href} class="underline decoration-sheet/60 underline-offset-4 hover:decoration-2">{r.text}</a>
+                ) : (
+                  r.text
+                )}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+    <div class="self-start rounded-paper bg-paper p-6 text-ink sm:p-10">
+      <ContactForm client:load />
+      <noscript>This form needs JavaScript. Please call or write using the details on this page.</noscript>
+    </div>
+  </div>
+</section>

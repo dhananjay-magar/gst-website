@@ -1,0 +1,22 @@
+---
+import NoticeReader from "./NoticeReader";
+---
+
+<section class="bg-sheet">
+  <div class="wrap grid gap-12 pt-12 pb-20 lg:grid-cols-[1fr_1.15fr] lg:gap-16 lg:pt-20 lg:pb-28">
+    <div class="lg:sticky lg:top-28 lg:self-start">
+      <h1 class="display text-[clamp(3.1rem,7.2vw,5.6rem)] leading-[0.94]!">
+        Received a GST notice? Read it before you reply.
+      </h1>
+      <p class="mt-7 max-w-[44ch] text-xl leading-normal">
+        I am a chartered accountant working on GST notices, refunds and reviews of high GST bills. Pick your form number
+        to see what it asks for and how long you have.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href="#contact" class="btn btn-pen">Send your notice details</a>
+        <a href="#bill" class="btn btn-line">Review a high GST bill</a>
+      </div>
+    </div>
+    <NoticeReader client:load />
+  </div>
+</section>

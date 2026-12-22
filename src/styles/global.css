@@ -1,0 +1,133 @@
+@import "tailwindcss";
+@import "@fontsource-variable/anek-latin/wdth.css";
+@import "@fontsource/kalam/latin-400.css";
+
+/* Design tokens. Meaning and usage: .claude/skills/site-design/SKILL.md */
+@theme {
+  --color-*: initial;
+  --color-sheet: #c9dfc6; /* government note-sheet green */
+  --color-sheet-light: #e9f2e7;
+  --color-rule: #94b594;
+  --color-paper: #ffffff;
+  --color-ink: #12261d;
+  --color-ink-soft: #3d5247;
+  --color-pen: #1d3fcf; /* blue pen: actions and notes */
+  --color-pen-dark: #142d9a;
+  --color-tape: #c8102e; /* red file tape: time limits only */
+
+  --font-sans: "Anek Latin Variable", "Segoe UI", system-ui, sans-serif;
+  --font-hand: "Kalam", "Segoe Print", cursive;
+
+  --radius-paper: 3px;
+  --shadow-paper: 0 1px 0 #7fa380, 0 18px 40px -18px rgb(18 38 29 / 0.45);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-size: 1.125rem;
+    line-height: 1.55;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-pen);
+    outline-offset: 3px;
+  }
+  .on-ink :focus-visible {
+    outline-color: var(--color-sheet);
+  }
+  ::selection {
+    background: var(--color-pen);
+    color: white;
+  }
+}
+
+/* Anek's width axis carries the hierarchy: narrow and heavy for headings. */
+@utility display {
+  font-stretch: 80%;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+@utility section-y {
+  padding-block: clamp(4rem, 9vw, 7.5rem);
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--radius-paper);
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+@utility btn-pen {
+  background: var(--color-pen);
+  color: white;
+  &:hover {
+    background: var(--color-pen-dark);
+  }
+}
+
+@utility btn-line {
+  box-shadow: inset 0 0 0 2px currentColor;
+  &:hover {
+    background: var(--color-ink);
+    color: white;
+  }
+}
+
+@utility field {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.65rem 0.9rem;
+  border: 1.5px solid #6d8473;
+  border-radius: var(--radius-paper);
+  background: white;
+  color: var(--color-ink);
+  &[aria-invalid="true"] {
+    border-color: var(--color-tape);
+    border-width: 2px;
+  }
+}
+
+/* The pen circling the time limit, redrawn whenever a different form is chosen. */
+@media (prefers-reduced-motion: no-preference) {
+  .pen-ring {
+    animation: wipe 0.55s 0.1s ease-in-out backwards;
+  }
+  .pen-note {
+    animation: wipe 0.6s 0.55s ease-out backwards;
+  }
+}
+@keyframes wipe {
+  from {
+    clip-path: inset(-20% 100% -20% -5%);
+  }
+  to {
+    clip-path: inset(-20% -5% -20% -5%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

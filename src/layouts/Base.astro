@@ -1,0 +1,50 @@
+---
+import "../styles/global.css";
+import { isReady, site } from "../config/site";
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const canonical = site.url ? new URL(Astro.url.pathname, site.url).href : undefined;
+
+const structuredData = isReady && {
+  "@context": "https://schema.org",
+  "@type": "AccountingService",
+  name: site.name,
+  description,
+  url: site.url,
+  telephone: site.phone,
+  email: site.email,
+  address: site.address.join(", "),
+  areaServed: "IN",
+};
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#c9dfc6" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="en_IN" />
+    {/* Hidden from search engines until every detail in site.ts is real */}
+    {!isReady && <meta name="robots" content="noindex" />}
+    {structuredData && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")} />}
+  </head>
+  <body>
+    <a href="#main" class="btn btn-pen sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50">
+      Skip to content
+    </a>
+    <slot />
+  </body>
+</html>

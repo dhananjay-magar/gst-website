@@ -1,0 +1,16 @@
+---
+import { site } from "../config/site";
+---
+
+<footer class="on-ink border-t border-paper/25 bg-ink py-10 text-base text-sheet">
+  <div class="wrap flex flex-wrap justify-between gap-x-16 gap-y-6">
+    <p class="max-w-[68ch] leading-normal">
+      This website gives general information about GST and the services of {site.name}. It is not professional advice and
+      is not meant to solicit work. Last updated {site.lastUpdated}.
+    </p>
+    <ul class="flex gap-6">
+      <li><a class="underline underline-offset-4 hover:text-paper" href="https://www.gst.gov.in" rel="noopener">GST portal</a></li>
+      <li><a class="underline underline-offset-4 hover:text-paper" href="https://www.icai.org" rel="noopener">ICAI</a></li>
+    </ul>
+  </div>
+</footer>

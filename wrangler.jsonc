@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Becomes the free address: dhananjay-magar.<account>.workers.dev
+  // ICAI asks for a web address close to the member's name (Code of Ethics 2026, 3.3.20).
+  "name": "dhananjay-magar",
+  "compatibility_date": "2026-12-01",
+  // Static files only: no server code, so it stays inside Cloudflare's free plan.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
